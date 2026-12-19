@@ -9,7 +9,7 @@ if (fs.existsSync(wwwDir)) {
 }
 fs.mkdirSync(wwwDir, { recursive: true });
 
-const copyTargets = ["index.html", "css", "js", "assets"];
+const copyTargets = ["index.html", "Loading.jpg", "css", "js", "assets"];
 
 for (const item of copyTargets) {
   const src = path.join(root, item);
