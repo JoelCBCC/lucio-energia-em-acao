@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lúcio Energia em Ação</string>
+    <string name="title_activity_main">Lúcio Energia em Ação</string>
+    <string name="package_name">com.lucio.energiaemacao</string>
+    <string name="custom_url_scheme">com.lucio.energiaemacao</string>
+</resources>

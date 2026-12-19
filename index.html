@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Lúcio: Energia em Ação — Paraná</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/lib/phaser.min.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="bolt">⚡</span>
+        <h1>Lúcio: Energia em Ação</h1>
+        <span class="badge">Paraná</span>
+      </div>
+
+      <div class="controls-hint">
+        <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Mover</span>
+        <span><kbd>↑</kbd> / <kbd>Espaço</kbd> Pular</span>
+        <span><kbd>Ctrl</kbd> Pulso</span>
+        <span><kbd>R</kbd> Reiniciar</span>
+      </div>
+
+      <div class="view-actions">
+        <button id="btn-reset" class="view-btn" type="button" title="Zerar progresso e bloquear todas as fases novamente">
+          🔄 Resetar
+        </button>
+        <button id="btn-expand" class="view-btn" type="button" title="Dobrar o tamanho do jogo na tela">
+          🔍 Expandir 2x
+        </button>
+        <button id="btn-fullscreen" class="view-btn view-btn-accent" type="button" title="Abrir em tela cheia">
+          ⛶ Tela Cheia
+        </button>
+      </div>
+    </header>
+
+    <main id="game-container"></main>
+  </div>
+
+  <div id="rotate-warning" aria-hidden="true">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱🔄</div>
+      <h2>Gire o celular</h2>
+      <p>Este jogo funciona melhor com a tela na horizontal.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js?v=12"></script>
+  <script>
+    window.addEventListener("error", (ev) => {
+      const c = document.getElementById("game-container");
+      if (c && !c.querySelector("canvas")) {
+        c.innerHTML = '<div style="color:#ff8585;padding:24px;font-family:sans-serif">Erro ao carregar: ' + (ev.message || ev.filename || "desconhecido") + '</div>';
+      }
+    });
+  </script>
+  <script>
+    const shell = document.getElementById("app-shell");
+    const container = document.getElementById("game-container");
+    const btnReset = document.getElementById("btn-reset");
+    const btnExpand = document.getElementById("btn-expand");
+    const btnFullscreen = document.getElementById("btn-fullscreen");
+
+    btnReset.addEventListener("click", () => {
+      if (!confirm("Zerar todo o progresso e bloquear as fases novamente?")) return;
+      try {
+        localStorage.removeItem("energia_em_acao_parana_v2");
+        localStorage.removeItem("energia_em_acao_progresso_v1");
+        localStorage.removeItem("energia_em_acao_stage_scores_v1");
+      } catch {}
+      location.reload();
+    });
+
+    function refreshPhaserScale() {
+      if (window.game && window.game.scale) {
+        window.game.scale.refresh();
+        requestAnimationFrame(() => window.game.scale.refresh());
+      }
+    }
+
+    btnExpand.addEventListener("click", () => {
+      const expanded = shell.classList.toggle("is-expanded");
+      btnExpand.textContent = expanded ? "🔍 Tamanho Normal" : "🔍 Expandir 2x";
+      refreshPhaserScale();
+    });
+
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      btnFullscreen.textContent = document.fullscreenElement ? "✕ Sair Tela Cheia" : "⛶ Tela Cheia";
+      refreshPhaserScale();
+    });
+  </script>
+</body>
+</html>

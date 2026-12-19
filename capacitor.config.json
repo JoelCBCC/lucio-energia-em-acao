@@ -1,0 +1,8 @@
+{
+  "appId": "com.lucio.energiaemacao",
+  "appName": "Lúcio Energia em Ação",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

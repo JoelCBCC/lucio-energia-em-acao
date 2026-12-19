@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #13223b 0%, #090f1c 70%);
+  color: #e6f0ff;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.app-shell {
+  width: min(980px, 96vw);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Modo Expandido 2x: dobra as dimensões (até 1920x1080) e aproveita a janela inteira */
+.app-shell.is-expanded {
+  width: min(1920px, 98vw);
+  max-width: 1920px;
+  padding: 6px 10px;
+}
+
+.app-shell.is-expanded #game-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(16, 28, 48, 0.88);
+  border: 1px solid rgba(255, 204, 0, 0.28);
+  border-radius: 10px;
+  padding: 8px 14px;
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand .bolt {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 0 6px #ffcc00);
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+}
+
+.badge {
+  font-size: 0.72rem;
+  background: rgba(255, 204, 0, 0.18);
+  color: #ffd84d;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.controls-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #b7c9e6;
+}
+
+.view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-btn {
+  background: #1b2f52;
+  color: #e8f2ff;
+  border: 1px solid #486ca6;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.view-btn:hover {
+  background: #274475;
+  transform: translateY(-1px);
+}
+
+.view-btn-accent {
+  background: #ffc400;
+  color: #091324;
+  border-color: #ffe27a;
+}
+
+.view-btn-accent:hover {
+  background: #ffda52;
+}
+
+kbd {
+  display: inline-block;
+  background: #1d2f4f;
+  border: 1px solid #3c5888;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.76rem;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+#game-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(74, 144, 226, 0.3);
+  background: #070d19;
+}
+
+#game-container:fullscreen {
+  border-radius: 0;
+  box-shadow: none;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* Aviso de girar o celular em modo retrato */
+#rotate-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 12, 26, 0.96);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.rotate-card {
+  background: #10203b;
+  border: 2px solid #ffd84d;
+  border-radius: 16px;
+  padding: 26px 22px;
+  max-width: 320px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+.rotate-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.rotate-card h2 {
+  font-size: 1.25rem;
+  color: #ffd84d;
+  margin-bottom: 6px;
+}
+
+.rotate-card p {
+  font-size: 0.92rem;
+  color: #cfe0f7;
+}
+
+/* Adaptações para celular / telas touch */
+@media (pointer: coarse) {
+  body {
+    overflow: hidden;
+  }
+
+  .app-shell {
+    width: 100vw;
+    height: 100vh;
+    padding: 4px 6px;
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .topbar {
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .controls-hint,
+  #btn-expand {
+    display: none !important;
+  }
+
+  .brand h1 {
+    font-size: 0.9rem;
+  }
+
+  #game-container {
+    max-height: calc(100vh - 48px);
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 900px) {
+  #rotate-warning {
+    display: flex;
+  }
+}
